@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TenderPR™ Sample Report — MREL Solar Power Open Access RFP 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#e9e9e6;color:#1a1a1a;font-size:14px;line-height:1.5}
+.page{width:210mm;height:297mm;background:#fff;margin:0 auto 22px;padding:9mm 11mm 7mm;page-break-after:always;break-after:page;position:relative;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.08);display:flex;flex-direction:column}
+.page > .page-footer{margin-top:auto}
+.page:last-child{page-break-after:auto}
+
+/* ───── DIAGONAL WATERMARK ───── */
+.watermark{position:absolute;inset:0;pointer-events:none;z-index:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.watermark::before{
+  content:"TenderPR™  ·  TenderPR™  ·  TenderPR™";
+  position:absolute;top:50%;left:50%;
+  font-family:'Instrument Serif',serif;font-style:italic;
+  font-size:78px;letter-spacing:6px;color:#1a1a2e;
+  opacity:.045;white-space:nowrap;
+  transform:translate(-50%,-50%) rotate(-30deg);
+  font-weight:400;
+}
+.watermark::after{
+  content:"SAMPLE";
+  position:absolute;top:50%;left:50%;
+  font-family:'IBM Plex Mono',monospace;font-weight:700;
+  font-size:22px;letter-spacing:14px;color:#b45309;
+  opacity:.07;white-space:nowrap;
+  transform:translate(-50%,calc(-50% + 70px)) rotate(-30deg);
+}
+.page > *{position:relative;z-index:1}
+
+/* ───── HEADER ───── */
+.doc-header{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:18px;align-items:center;padding-bottom:10px;border-bottom:3px solid #1a1a2e;margin-bottom:10px}
+.brand{display:flex;gap:11px;align-items:center;min-width:0;overflow:hidden}
+.brand-text{flex:1 1 auto;min-width:0;overflow:hidden}
+.brand-logo-img{height:48px;width:auto;display:block;flex-shrink:0}
+.brand-text{min-width:0;display:flex;flex-direction:column;gap:5px}
+.brand-text .tagline{display:inline-flex;align-items:center;gap:7px;font-size:10px;font-family:'IBM Plex Mono',monospace;color:#1a1a2e;letter-spacing:1.4px;text-transform:uppercase;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.brand-text .tagline::before{content:"";width:14px;height:2px;background:linear-gradient(90deg,#e8b84b,#b45309);flex-shrink:0;border-radius:2px}
+.brand-text .contact{display:flex;align-items:center;gap:5px 8px;font-size:9px;color:#374151;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;flex-wrap:nowrap}
+.brand-text .contact .ci{display:inline-flex;align-items:center;gap:4px}
+.brand-text .contact .ci .ic{width:14px;height:14px;border-radius:50%;background:#1a1a2e;color:#e8b84b;display:inline-flex;align-items:center;justify-content:center;font-size:8px;font-family:'IBM Plex Mono',monospace;font-weight:700;flex-shrink:0}
+.brand-text .contact .sep{color:#cbd5e1;font-weight:400}
+.brand-text .contact a{color:#1a1a2e;text-decoration:none;font-weight:600}
+.doc-meta{text-align:right;min-width:0;overflow:hidden;width:240px;justify-self:end}
+.doc-meta .report-title{font-size:11.5px;font-weight:700;color:#1a1a2e;text-transform:uppercase;letter-spacing:.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.doc-meta .ref{font-family:'IBM Plex Mono',monospace;font-size:11px;color:#c2410c;margin-top:3px}
+.doc-meta .date{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#888;margin-top:2px}
+.sample-pill{display:inline-flex;align-items:center;gap:3px;background:linear-gradient(135deg,#fef3c7,#fde68a);color:#78350f;border-radius:3px;padding:3px 9px;font-size:10px;font-weight:700;font-family:'IBM Plex Mono',monospace;margin-top:5px;border:1px solid #f59e0b;letter-spacing:.5px}
+
+/* ───── TENDER BAR ───── */
+.tender-bar{background:linear-gradient(135deg,#1a1a2e 0%,#252548 100%);color:#e8b84b;padding:11px 17px;border-radius:5px;font-family:'Instrument Serif',serif;font-style:italic;font-size:15px;margin-bottom:10px;line-height:1.5;border-left:3px solid #e8b84b}
+
+/* ───── STATUS ───── */
+.status-bar{display:flex;align-items:center;gap:8px;margin-bottom:10px;padding:8px 14px;border-radius:4px}
+.status-active{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534}
+.status-text{font-size:11.5px;font-weight:700;font-family:'IBM Plex Mono',monospace}
+
+/* ───── SECTIONS ───── */
+.section{margin-bottom:8px;border:1px solid #e5e7eb;border-radius:5px;overflow:hidden;page-break-inside:avoid;background:#fff}
+.sh{display:flex;align-items:center;gap:8px;padding:7px 12px;background:#f8f9fa;border-bottom:1px solid #e5e7eb}
+.snum{font-size:8px;font-weight:700;font-family:'IBM Plex Mono',monospace;color:#fff;padding:2px 7px;border-radius:3px;min-width:24px;text-align:center;letter-spacing:.5px}
+.sh span:last-child{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#374151}
+.sb{padding:9px 13px;font-size:13.5px;line-height:1.5;color:#374151}
+.sb strong{color:#111}
+
+/* ───── TABLES ───── */
+.kvt{width:100%;border-collapse:collapse}
+.kvt td{padding:5px 8px;vertical-align:top;font-size:13px;line-height:1.45;border-bottom:1px solid #f3f4f6}
+.kvt tr:last-child td{border-bottom:none}
+.key{color:#6b7280;width:34%;font-size:11px}
+.val{color:#111;font-weight:500}
+.val-bold{color:#1a1a2e;font-weight:700}
+.fv{font-weight:700;color:#b45309}
+.fin tr:nth-child(even){background:#fafafa}
+
+/* ───── SCHEDULE ───── */
+.sched-row{display:flex;justify-content:space-between;align-items:center;padding:6px 9px;border-bottom:1px solid #f3f4f6;font-size:12px}
+.sched-row:last-child{border-bottom:none}
+.sched-label{color:#6b7280;width:60%}
+.sched-val{font-weight:600;color:#111;text-align:right}
+.hl{background:#fff7ed}
+.hl .sched-label{color:#c2410c;font-weight:600}
+.hl .sched-val{color:#c2410c;font-weight:700}
+
+/* ───── DEADLINE ───── */
+.deadline-box{background:#fffbeb;border:1.5px solid #f59e0b;border-radius:4px;padding:8px 12px;margin-top:7px;display:flex;align-items:center;gap:8px}
+.deadline-txt{font-size:11px;font-weight:700;color:#92400e}
+
+/* ───── TAGS ───── */
+.verify-tag{background:#fef2f2;color:#b91c1c;border-radius:3px;padding:1px 7px;font-size:9px;font-family:'IBM Plex Mono',monospace;font-weight:600}
+.scope-pill{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:3px;padding:1px 7px;font-size:9px;font-family:'IBM Plex Mono',monospace;font-weight:600;display:inline-block;margin:2px 2px 2px 0}
+
+/* ───── QUAL GRID ───── */
+.qual-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
+.qbox{border:1px solid #e5e7eb;border-radius:4px;padding:7px 10px;border-left:3px solid #14b8a6}
+.ql{font-size:8px;text-transform:uppercase;letter-spacing:.8px;color:#9ca3af;font-family:'IBM Plex Mono',monospace;margin-bottom:2px}
+.qv{font-size:10.5px;color:#111;font-weight:600}
+
+/* ───── RISKS ───── */
+.risk{display:flex;gap:7px;padding:5px 0;border-bottom:1px solid #f3f4f6;font-size:13px;line-height:1.45;color:#374151;align-items:flex-start}
+.risk:last-child{border-bottom:none}
+.ricon{color:#f59e0b;flex-shrink:0;font-size:13px;margin-top:1px}
+
+/* ───── SEC-SUB ───── */
+.sec-sub{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#374151;margin-bottom:5px;padding:5px 0 4px;border-bottom:1px solid #e5e7eb;margin-top:6px}
+
+/* ───── LOCATION TABLE ───── */
+.loc-table{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:6px}
+.loc-table th{background:#e5e7eb;color:#374151;padding:6px 9px;text-align:left;font-size:10px;font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.5px}
+.loc-table td{padding:5px 8px;border-bottom:1px solid #f3f4f6}
+.loc-table tr:last-child td{border-bottom:none;background:#f0fdf4;font-weight:700}
+
+/* ───── CAPACITY BOX ───── */
+.cap-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:6px;margin-bottom:6px}
+.cap-box{border:1px solid #e5e7eb;border-radius:4px;padding:8px 10px;text-align:center;border-top:3px solid #1a1a2e}
+.cap-label{font-size:8px;color:#9ca3af;font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.7px}
+.cap-val{font-size:16px;font-weight:700;color:#1a1a2e;margin-top:2px}
+.cap-sub{font-size:10px;color:#6b7280;margin-top:1px}
+
+/* ───── URL ───── */
+.url-tag{color:#1d4ed8;font-size:10px;word-break:break-all;text-decoration:none}
+
+/* ───── FOOTER ───── */
+.page-footer{margin-top:10px;border-top:1px solid #e5e7eb;padding-top:6px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:8.5px;color:#9ca3af;font-family:'IBM Plex Mono',monospace;white-space:nowrap;flex-wrap:nowrap;overflow:hidden}
+.page-footer span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.page-footer span:nth-child(2){flex:1;text-align:center;font-size:8px}
+.page-footer span:first-child,.page-footer span:last-child{flex-shrink:0}
+
+/* ───── DISCLAIMER ───── */
+.disclaimer{background:#fafafa;border:1px solid #e5e7eb;border-radius:4px;padding:10px 12px;margin-top:7px;font-size:10.5px;color:#6b7280;line-height:1.6}
+.commercial-disc{background:#fff7ed;border:1px solid #fed7aa;border-radius:4px;padding:10px 12px;margin-top:5px;font-size:10.5px;color:#78350f;line-height:1.6}
+
+/* ───── COMPARABLE ───── */
+.comp-card{border:1px solid #e5e7eb;border-radius:5px;margin-bottom:8px;overflow:hidden}
+.comp-head{background:#f8f9fa;padding:6px 11px;border-bottom:1px solid #e5e7eb;display:flex;justify-content:space-between;align-items:center}
+.comp-title{font-size:12px;font-weight:700;color:#1a1a2e}
+.comp-sim{font-family:'IBM Plex Mono',monospace;font-size:9px;color:#fff;padding:2px 8px;border-radius:3px}
+.score-bar-wrap{background:#e5e7eb;border-radius:3px;height:6px;overflow:hidden;display:inline-block;vertical-align:middle}
+.score-bar-fill{height:100%;border-radius:3px;background:#14b8a6}
+
+/* ───── BID TABLE ───── */
+.bid-table{width:100%;border-collapse:collapse;font-size:11.5px}
+.bid-table th{background:#374151;color:#f3f4f6;padding:6px 10px;text-align:left;font-size:9px;text-transform:uppercase;letter-spacing:.7px;font-family:'IBM Plex Mono',monospace}
+.bid-table td{padding:7px 10px;border-bottom:1px solid #e5e7eb;vertical-align:top}
+.bid-row-aggressive td{background:#fef2f2}
+.bid-row-safe td{background:#f0fdf4}
+.bid-row-conservative td{background:#eff6ff}
+.bid-row-suggested td{background:#fefce8;border-top:2px solid #f59e0b;color:#111!important}
+.bid-label{font-weight:700;font-size:9px;font-family:'IBM Plex Mono',monospace}
+.win-bar-wrap{background:#e5e7eb;border-radius:4px;height:10px;overflow:hidden;margin-top:4px}
+.win-bar-fill{height:100%;border-radius:4px}
+
+/* ─────────────────────────────────────────────────────────
+   ★ TEASER / LOCKED CONTENT (subscription gating)
+   ───────────────────────────────────────────────────────── */
+.locked-zone{position:relative;margin:6px 0 0;overflow:hidden;display:block;contain:layout paint;max-height:135px}
+.locked-zone.short{max-height:120px}
+.locked-zone .locked-content{
+  filter:blur(4.5px) saturate(.7);
+  opacity:.35;
+  pointer-events:none;
+  user-select:none;
+  max-height:22px;
+  overflow:hidden;
+  padding:2px 0 0;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.3) 50%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.3) 50%,transparent 100%);
+}
+.locked-zone .lock-overlay{margin:2px auto 0;padding:7px 14px 8px;position:relative;max-width:480px;box-sizing:border-box}
+.locked-zone .lock-overlay .lock-sub{display:none}
+.locked-zone .lock-overlay .lock-cta-row{margin-top:5px}
+.locked-zone .lock-overlay .lock-icon{width:22px;height:22px;font-size:11px;margin-bottom:3px}
+.locked-zone .lock-overlay .lock-eyebrow{font-size:8.5px;letter-spacing:1.5px}
+.locked-zone .lock-overlay .lock-title{font-size:13px;margin-top:2px;line-height:1.15}
+.locked-zone .lock-overlay .lock-sub{font-size:8.5px;margin-top:3px;line-height:1.4;max-width:380px}
+.locked-zone .lock-overlay .lock-cta-row{margin-top:6px;gap:6px}
+.locked-zone .lock-overlay .lock-cta{padding:4px 10px;font-size:9px}
+.lock-overlay{
+  position:relative;
+  width:min(540px,94%);
+  margin:0 auto 2px;
+  background:linear-gradient(140deg,#1a1a2e 0%,#2a2a52 60%,#1a1a2e 100%);
+  border:1.5px solid #e8b84b;
+  border-radius:10px;
+  padding:12px 18px 11px;
+  box-shadow:0 12px 28px rgba(26,26,46,.3);
+  text-align:center;
+  z-index:5;
+}
+.lock-overlay::before{
+  content:"";position:absolute;inset:-1.5px;border-radius:10px;
+  background:linear-gradient(135deg,transparent 30%,rgba(232,184,75,.4) 50%,transparent 70%);
+  pointer-events:none;
+}
+.lock-overlay .lock-icon{
+  width:32px;height:32px;border-radius:50%;
+  background:#e8b84b;color:#1a1a2e;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 6px;font-size:15px;font-weight:700;
+}
+.lock-overlay .lock-eyebrow{
+  font-family:'IBM Plex Mono',monospace;font-size:9.5px;
+  color:#e8b84b;letter-spacing:2px;text-transform:uppercase;font-weight:700;
+}
+.lock-overlay .lock-title{
+  font-family:'Instrument Serif',serif;font-style:italic;
+  color:#fff;font-size:18px;line-height:1.2;margin-top:4px;
+}
+.lock-overlay .lock-title .accent{color:#e8b84b}
+.lock-overlay .lock-sub{
+  color:#cbd5e1;font-size:10px;line-height:1.5;margin-top:6px;
+  max-width:420px;margin-left:auto;margin-right:auto;
+}
+.lock-cta-row{display:flex;gap:8px;justify-content:center;margin-top:9px;flex-wrap:wrap}
+.lock-cta{
+  display:inline-flex;align-items:center;gap:6px;
+  background:#e8b84b;color:#1a1a2e;
+  font-family:'DM Sans',sans-serif;font-weight:700;font-size:10.5px;
+  padding:6px 13px;border-radius:30px;
+  text-decoration:none;letter-spacing:.3px;
+  border:1px solid #e8b84b;
+}
+.lock-cta.wa{background:#25d366;color:#fff;border-color:#1faa54}
+.lock-cta.ghost{background:transparent;color:#e8b84b}
+.lock-stats{
+  display:flex;gap:14px;justify-content:center;margin-top:8px;
+  border-top:1px solid rgba(232,184,75,.25);padding-top:6px;
+}
+.lock-stats .ls{text-align:center}
+.lock-stats .ls .v{color:#e8b84b;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700}
+.lock-stats .ls .l{color:#94a3b8;font-size:8px;text-transform:uppercase;letter-spacing:.7px;margin-top:1px}
+
+/* "items shown" banner */
+.gate-banner{
+  display:flex;align-items:center;gap:9px;
+  background:linear-gradient(90deg,#fef3c7,#fffbeb);
+  border:1px solid #f59e0b;border-left:3px solid #b45309;
+  padding:7px 12px;border-radius:4px;
+  margin:7px 0 2px;
+  font-size:11px;color:#78350f;line-height:1.4;
+}
+.gate-banner .gb-num{
+  background:#1a1a2e;color:#e8b84b;font-family:'IBM Plex Mono',monospace;
+  font-weight:700;font-size:10px;padding:3px 9px;border-radius:3px;flex-shrink:0;
+}
+.gate-banner .gb-text strong{color:#78350f}
+.gate-banner .gb-cta{
+  margin-left:auto;background:#1a1a2e;color:#e8b84b;
+  padding:4px 12px;border-radius:20px;font-size:10px;
+  font-family:'IBM Plex Mono',monospace;font-weight:700;
+  text-decoration:none;letter-spacing:.5px;flex-shrink:0;
+}
+
+/* WhatsApp floating-style button (used inside cards/headers, not floating) */
+.wa-pill{
+  display:inline-flex;align-items:center;gap:7px;
+  background:#25d366;color:#fff;
+  font-weight:700;font-size:12px;
+  padding:7px 14px;border-radius:30px;
+  box-shadow:0 2px 6px rgba(37,211,102,.35);
+  text-decoration:none;
+}
+.wa-pill .wa-ic{
+  width:18px;height:18px;border-radius:50%;background:#fff;
+  display:inline-flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.wa-pill .wa-ic svg{width:12px;height:12px;display:block}
+.lock-cta.wa{display:inline-flex;align-items:center;gap:6px}
+.lock-cta.wa .wa-ic{width:16px;height:16px;border-radius:50%;background:#fff;display:inline-flex;align-items:center;justify-content:center}
+.lock-cta.wa .wa-ic svg{width:11px;height:11px}
+
+/* ─── Promo Card (mini, in-report) ─── */
+.promo-mini{
+  display:grid;grid-template-columns:1.6fr 1fr;gap:0;
+  border-radius:8px;overflow:hidden;
+  background:#0e1530;color:#fff;
+  margin:8px 0 0;
+  border:1px solid #1a1a2e;
+  box-shadow:0 4px 14px rgba(14,21,48,.18);
+  page-break-inside:avoid;
+  max-height:130px;
+}
+.promo-mini .pm-left{padding:10px 14px;position:relative;display:flex;flex-direction:column;justify-content:center}
+.promo-mini .pm-eyebrow{font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:2px;color:#e8b84b;text-transform:uppercase;font-weight:700}
+.promo-mini .pm-title{font-family:'Instrument Serif',serif;font-size:18px;line-height:1.1;margin-top:3px;color:#fff}
+.promo-mini .pm-title .accent{color:#e8b84b;font-style:italic}
+.promo-mini .pm-tagline{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.promo-mini .pm-tagline span{background:rgba(232,184,75,.12);color:#e8b84b;padding:2px 8px;border-radius:20px;font-size:8.5px;font-weight:600;border:1px solid rgba(232,184,75,.3)}
+.promo-mini .pm-cta-row{display:flex;gap:7px;margin-top:7px;flex-wrap:wrap;align-items:center}
+.promo-mini .pm-cta-row .wa-pill{font-size:9.5px;padding:5px 11px}
+.promo-mini .pm-cta-row .web{display:inline-flex;align-items:center;gap:5px;color:#cbd5e1;font-size:9.5px;font-family:'IBM Plex Mono',monospace}
+.promo-mini .pm-right{
+  background:linear-gradient(140deg,#1a1a2e 0%,#0a0f24 100%);
+  position:relative;display:flex;align-items:center;justify-content:center;
+  padding:10px;
+}
+.promo-mini .pm-right .glow{
+  position:absolute;width:90%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,rgba(232,184,75,.25) 0%,rgba(232,184,75,0) 70%);
+}
+.promo-mini .pm-right svg{width:80%;max-width:120px;position:relative;z-index:2}
+
+@media print{
+  @page{size:A4 portrait;margin:0}
+  html,body{margin:0!important;padding:0!important;background:#fff;width:210mm;height:auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  .page{
+    width:210mm!important;height:297mm!important;min-height:297mm!important;max-height:297mm!important;
+    margin:0!important;padding:9mm 11mm 7mm!important;
+    page-break-after:always;break-after:page;
+    page-break-inside:avoid;break-inside:avoid;
+    box-shadow:none!important;border:none!important;
+    overflow:hidden!important;
+    display:flex!important;flex-direction:column!important;
+  }
+  .page > .page-footer{margin-top:auto!important}
+  .page:last-child{page-break-after:auto;break-after:auto}
+  .section,.promo-mini,.lock-overlay,.locked-zone,.gate-banner,.comp-card,.qual-grid,.cap-grid,.bid-table,.loc-table{break-inside:avoid;page-break-inside:avoid}
+  #floatingWa{display:none!important}
+  a{text-decoration:none;color:inherit}
+  .lock-cta,.wa-pill,.gate-banner .gb-cta,.sample-pill{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>
+</head>
+<body style="background:#e9e9e6;padding:20px 0">
+
+<!-- ═══════════════════════════════ PAGE 1 ═══════════════════════════════ -->
+<div class="page">
+  <div class="watermark"></div>
+
+  <!-- HEADER -->
+  <div class="doc-header">
+    <div class="brand">
+      <img class="brand-logo-img" src="assets/tenderpr-logo-horizontal.png" alt="TenderPR™"/>
+      <div class="brand-text">
+        <div class="tagline">India's Premier Tender Intelligence Platform</div>
+        <div class="contact"><span class="ci"><span class="ic">@</span><a href="https://www.tenderpr.in">www.tenderpr.in</a></span><span class="sep">·</span><span class="ci"><span class="ic">✉</span><a href="mailto:info@tenderpr.in">info@tenderpr.in</a></span><span class="sep">·</span><span class="ci"><span class="ic" style="background:#25d366;color:#fff">W</span>WhatsApp 8452941646</span></div>
+      </div>
+    </div>
+    <div class="doc-meta">
+      <div class="report-title">TenderPR™ Sample Report</div>
+      <div class="ref">REF: TPR/MH/SOLAR-OA/2026/MREL-115MW</div>
+      <div class="date">Generated: 17 March 2026</div>
+      <div><span class="sample-pill">★ SAMPLE — SYNOPSIS PREVIEW</span></div>
+    </div>
+  </div>
+
+  <!-- TENDER BAR -->
+  <div class="tender-bar">
+    Sale of Solar Power on Long-Term Basis Through Tariff-Based Bidding Under Open Access — Ground-Mounted Solar PV Plants (~115 MW) at Various Interchanges, Hindu Hrudaysamrat Balasaheb Thackeray Maharashtra Samruddhi Mahamarg (HHBTMSM)
+  </div>
+
+  <!-- STATUS BAR -->
+  <div class="status-bar status-active">
+    <span style="font-size:16px">✅</span>
+    <span class="status-text">ACTIVE — BID DUE DATE: 24 APRIL 2026 | 15:00 HRS IST</span>
+  </div>
+
+  <!-- SECTION 01 — TENDER OVERVIEW (FIRST 6 ITEMS VISIBLE) -->
+  <div class="section">
+    <div class="sh" style="border-left:4px solid #1a1a2e">
+      <span class="snum" style="background:#1a1a2e">01</span>
+      <span>Tender Overview</span>
+    </div>
+    <div class="sb">
+      <table class="kvt">
+        <tr>
+          <td class="key">Issuing Authority</td>
+          <td class="val"><strong>Mahasamruddhi Renewable Energy Limited (MREL)</strong> — SPV of Maharashtra State Road Development Corporation Ltd. (MSRDC)</td>
+        </tr>
+        <tr>
+          <td class="key">Legal Status</td>
+          <td class="val">Government of Maharashtra Undertaking; MREL incorporated under Companies Act; MSRDC est. 2 Aug 1996</td>
+        </tr>
+        <tr>
+          <td class="key">Registered Address</td>
+          <td class="val">Kohinoor Square, 21st Floor, Central Tower, N.C. Kelkar Marg, Dadar (West), Mumbai – 400028, Maharashtra</td>
+        </tr>
+        <tr>
+          <td class="key">Tender Date</td>
+          <td class="val">26 February 2026 — Uploaded on mahatenders.gov.in</td>
+        </tr>
+        <tr>
+          <td class="key">Tender Type</td>
+          <td class="val">Request for Proposal (RFP) — E-Tendering — Single Stage Two Envelope Bidding</td>
+        </tr>
+        <tr>
+          <td class="key">Project Capacity</td>
+          <td class="val-bold">~115 MW (AC) — Ground-Mounted Solar PV | Maximum: ~117.8 MW AC across 6 interchanges</td>
+        </tr>
+      </table>
+
+      <!-- Gate banner -->
+      <div class="gate-banner">
+        <span class="gb-num">6 / 14</span>
+        <span class="gb-text"><strong>Showing first 6 overview entries.</strong> 8 more fields — Project Location, Funding Scheme, Portal Link, Email IDs, Phone, Classification, Evaluation Basis &amp; Buyer Categories — are restricted to subscribers.</span>
+        <a href="#unlock" class="gb-cta">UNLOCK ↗</a>
+      </div>
+
+      <!-- LOCKED CONTENT -->
+      <div class="locked-zone">
+        <div class="locked-content tight">
+          <table class="kvt">
+            <tr><td class="key">Project Location</td><td class="val">6 Interchanges along HHBTMSM (Nagpur–Mumbai 701 km Expressway), Maharashtra</td></tr>
+            <tr><td class="key">Funding / Scheme</td><td class="val">State Government Funded — MREL/MSRDC internal initiative</td></tr>
+            <tr><td class="key">Portal Link</td><td class="val">https://mahatenders.gov.in</td></tr>
+            <tr><td class="key">Email</td><td class="val">cgmenv@msrdc.in | eamsrdc@gmail.com | msrdcmrel.solar@gmail.com</td></tr>
+            <tr><td class="key">Evaluation Basis</td><td class="val"><strong>HIGHEST TARIFF WINS (H1 Basis)</strong> — Bidder offering highest ₹/kWh gets priority allocation</td></tr>
+          </table>
+          <div class="cap-grid" style="margin-top:8px">
+            <div class="cap-box"><div class="cap-label">Part A — Govt.</div><div class="cap-val">5 MW</div><div class="cap-sub">Min. Bid Capacity</div></div>
+            <div class="cap-box"><div class="cap-label">Part B — Industrial</div><div class="cap-val">10 MW</div><div class="cap-sub">Min. Bid Capacity</div></div>
+            <div class="cap-box"><div class="cap-label">Part C — Commercial</div><div class="cap-val">1 MW</div><div class="cap-sub">Min. Bid Capacity</div></div>
+          </div>
+        </div>
+
+        <div class="lock-overlay">
+          <div class="lock-icon">🔒</div>
+          <div class="lock-eyebrow">Premium Access Required</div>
+          <div class="lock-title">Unlock the <span class="accent">full TenderPR™</span> intelligence</div>
+          <div class="lock-sub">Subscribers receive complete authority data, evaluation logic, contact matrix, buyer categorization &amp; capacity-allocation models — for every active tender on TenderPR™.</div>
+          <div class="lock-cta-row">
+            <a href="https://wa.me/918452941646" class="lock-cta wa"><span style="font-size:12px">●</span> WhatsApp 8452941646</a>
+            <a href="mailto:info@tenderpr.in" class="lock-cta">Subscribe — info@tenderpr.in</a>
+          </div>
+          <div class="lock-stats">
+            <div class="ls"><div class="v">12+</div><div class="l">Sections / Report</div></div>
+            <div class="ls"><div class="v">14</div><div class="l">Page Deep-Dive</div></div>
+            <div class="ls"><div class="v">25 yr</div><div class="l">PPA Coverage</div></div>
+            <div class="ls"><div class="v">H1</div><div class="l">Bid Strategy</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROMO CARD (mini, page 1 prominent placement) -->
+  <div class="promo-mini">
+    <div class="pm-left">
+      <div class="pm-eyebrow">Welcome to TenderPR™</div>
+      <div class="pm-title">Win More Tenders.<br/><span class="accent">Bid Smarter. Scale Faster.</span></div>
+      <div class="pm-tagline">
+        <span>India's Premier Tender Intelligence</span>
+        <span>H1 / L1 Strategy</span>
+        <span>25-Year PPA Models</span>
+      </div>
+      <div class="pm-cta-row">
+        <a href="https://wa.me/918452941646" class="wa-pill"><span class="wa-ic"><svg viewBox="0 0 24 24" fill="#25d366" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12.05 21.785h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.002-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884zM20.52 3.449C18.24 1.245 15.24.022 12.045.02 5.463.02.104 5.379.101 11.962c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.652a11.882 11.882 0 005.71 1.447h.005c6.582 0 11.941-5.359 11.944-11.945a11.821 11.821 0 00-3.474-8.401z"/></svg></span> WhatsApp 8452941646</a>
+        <span class="web">www.tenderpr.in · info@tenderpr.in</span>
+      </div>
+    </div>
+    <div class="pm-right">
+      <div class="glow"></div>
+      <!-- Inline trophy + bars SVG (no external assets, print-friendly) -->
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <!-- bars rising -->
+        <rect x="22" y="120" width="20" height="60" rx="2" fill="#e8b84b" opacity=".55"/>
+        <rect x="50" y="100" width="20" height="80" rx="2" fill="#e8b84b" opacity=".7"/>
+        <rect x="78" y="76" width="20" height="104" rx="2" fill="#e8b84b" opacity=".85"/>
+        <rect x="106" y="50" width="20" height="130" rx="2" fill="#e8b84b"/>
+        <!-- arrow -->
+        <path d="M18 130 L52 108 L80 88 L108 64 L142 38 L158 26 L150 36 L162 30 L154 46" stroke="#e8b84b" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <polygon points="158,26 144,30 152,42" fill="#e8b84b"/>
+        <!-- trophy -->
+        <g transform="translate(130,90)">
+          <path d="M0 0 h40 v18 a20 20 0 0 1 -40 0 z" fill="#e8b84b"/>
+          <rect x="14" y="18" width="12" height="14" fill="#c89a2c"/>
+          <rect x="6" y="32" width="28" height="6" rx="1" fill="#1a1a2e" stroke="#e8b84b" stroke-width="1"/>
+          <text x="20" y="14" text-anchor="middle" fill="#1a1a2e" font-family="serif" font-size="14" font-weight="700">T</text>
+          <path d="M-6 4 a8 8 0 0 0 6 12" stroke="#e8b84b" stroke-width="2" fill="none"/>
+          <path d="M46 4 a8 8 0 0 1 -6 12" stroke="#e8b84b" stroke-width="2" fill="none"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>REF: TPR/MH/SOLAR-OA/2026/MREL-115MW</span>
+    <span>TenderPR™ Intelligence | www.tenderpr.in</span>
+    <span>Page 1 of 9</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ PAGE 2 ═══════════════════════════════ -->
+<div class="page">
+  <div class="watermark"></div>
+  <div class="doc-header">
+    <div class="brand">
+      <img class="brand-logo-img" src="assets/tenderpr-logo-horizontal.png" alt="TenderPR™"/>
+      <div class="brand-text">
+        <div class="tagline">India's Premier Tender Intelligence Platform</div>
+        <div class="contact"><span class="ci"><span class="ic">@</span><a href="https://www.tenderpr.in">www.tenderpr.in</a></span><span class="sep">·</span><span class="ci"><span class="ic">✉</span><a href="mailto:info@tenderpr.in">info@tenderpr.in</a></span><span class="sep">·</span><span class="ci"><span class="ic" style="background:#25d366;color:#fff">W</span>WhatsApp 8452941646</span></div>
+      </div>
+    </div>
+    <div class="doc-meta">
+      <div class="report-title">TenderPR™ Sample Report</div>
+      <div class="ref">REF: TPR/MH/SOLAR-OA/2026/MREL-115MW</div>
+      <div class="date">17 March 2026</div>
+      <div><span class="sample-pill">★ SAMPLE — SYNOPSIS PREVIEW</span></div>
+    </div>
+  </div>
+
+  <!-- SECTION 02 — KEY DATES (first 6 dates visible) -->
+  <div class="section">
+    <div class="sh" style="border-left:4px solid #0891b2">
+      <span class="snum" style="background:#0891b2">02</span>
+      <span>Key Dates &amp; Submission Timeline</span>
+    </div>
+    <div class="sb">
+      <div class="sched-row"><span class="sched-label">Tender Published / NIT Date</span><span class="sched-val">26 February 2026 — 12:00 Hrs IST</span></div>
+      <div class="sched-row"><span class="sched-label">Last Date for Pre-Bid Queries</span><span class="sched-val">10 March 2026 — 15:00 Hrs IST</span></div>
+      <div class="sched-row"><span class="sched-label">Pre-Bid Meeting (Dadar West, Mumbai)</span><span class="sched-val">13 March 2026 — 15:00 Hrs IST</span></div>
+      <div class="sched-row"><span class="sched-label">Last Date for RFP Document Download</span><span class="sched-val">20 April 2026 — 14:00 Hrs IST</span></div>
+      <div class="sched-row hl"><span class="sched-label">⚡ BID DUE DATE — Online Submission</span><span class="sched-val">24 April 2026 — 15:00 Hrs IST</span></div>
+      <div class="sched-row hl"><span class="sched-label">⚡ Physical Submission of Technical Bid</span><span class="sched-val">24 April 2026 — 17:00 Hrs IST</span></div>
+
+      <div class="gate-banner">
+        <span class="gb-num">6 / 16</span>
+        <span class="gb-text"><strong>Showing first 6 milestones.</strong> 10 further milestones — technical opening, financial opening, LOA issuance, PBG submission, PPA signing, validity, COD, PPA term — are reserved for subscribers.</span>
+        <a href="#unlock" class="gb-cta">UNLOCK ↗</a>
+      </div>
+
+      <div class="locked-zone">
+        <div class="locked-content tight">
+          <div class="sched-row hl"><span class="sched-label">⚡ Opening of Technical Bids (Online)</span><span class="sched-val">27 April 2026 — 15:00 Hrs IST</span></div>
+          <div class="sched-row"><span class="sched-label">Declaration of Eligible / Qualified Bidders</span><span class="sched-val">To be notified</span></div>
+          <div class="sched-row"><span class="sched-label">Opening of Financial Bids</span><span class="sched-val">After techno-commercial shortlist</span></div>
+          <div class="sched-row"><span class="sched-label">Letter of Acceptance (LOA)</span><span class="sched-val">To be notified</span></div>
+          <div class="sched-row"><span class="sched-label">Return of Signed Duplicate LOA</span><span class="sched-val">Within 7 days from LOA</span></div>
+          <div class="sched-row"><span class="sched-label">Submission of PBG</span><span class="sched-val">Within 10 days from LOA</span></div>
+          <div class="sched-row"><span class="sched-label">PPA Term</span><span class="sched-val">25 years from COD</span></div>
+        </div>
+
+        <div class="lock-overlay">
+          <div class="lock-icon">🔒</div>
+          <div class="lock-eyebrow">Subscribe to Continue</div>
+          <div class="lock-title">Full timeline available to <span class="accent">TenderPR™ subscribers</span></div>
+          <div class="lock-sub">Get the complete bidding calendar — including critical post-LOA and PPA milestones, validity windows and COD obligations.</div>
+          <div class="lock-cta-row">
+            <a href="https://wa.me/918452941646" class="lock-cta wa"><span class="wa-ic"><svg viewBox="0 0 24 24" fill="#25d366" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12.05 21.785h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.002-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884zM20.52 3.449C18.24 1.245 15.24.022 12.045.02 5.463.02.104 5.379.101 11.962c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.652a11.882 11.882 0 005.71 1.447h.005c6.582 0 11.941-5.359 11.944-11.945a11.821 11.821 0 00-3.474-8.401z"/></svg></span><span>WhatsApp 8452941646</span></a>
+            <a href="mailto:info@tenderpr.in" class="lock-cta">info@tenderpr.in</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="deadline-box" style="margin-top:8px">
+        <span style="font-size:18px">⚠️</span>
+        <div>
+          <div class="deadline-txt">CRITICAL DEADLINE: 24 April 2026 | Online: 15:00 IST | Physical: 17:00 IST</div>
+          <div style="font-size:9.5px;color:#92400e;margin-top:2px">Bids without EMD, Tender Document Fee or Tender Processing Fee will be SUMMARILY REJECTED.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 03 moved to page 3 -->
+
+  <div class="section">
+    <div class="sh" style="border-left:4px solid #6366f1">
+      <span class="snum" style="background:#6366f1">03b</span>
+      <span>Snapshot — Buyer Commitment Profile</span>
+    </div>
+    <div class="sb">
+      <table class="kvt">
+        <tr><td class="key">Contract Type</td><td class="val">25-Year Open Access PPA — Fixed Tariff, No Escalation</td></tr>
+        <tr><td class="key">Capacity Block</td><td class="val">~115 MW AC across 6 HHBTMSM interchanges</td></tr>
+        <tr><td class="key">Reserve Tariff</td><td class="val">₹3.00/kWh (floor); landed cost ~₹6.35–7.25/kWh incl. OA charges</td></tr>
+        <tr><td class="key">Buyer Spend (Top 4)</td><td class="val">Tender Fee · Processing Fee · EMD @ ₹50k/MW · PBG @ ₹11L/MW</td></tr>
+        <tr><td class="key">Critical Path</td><td class="val">LTOA approvals · Escrow setup · 51% min consumption · RPO accrual</td></tr>
+        <tr><td class="key">Out of Scope</td><td class="val">EPC, O&amp;M, Grid, Land, Modules, Substation — all on MREL</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>REF: TPR/MH/SOLAR-OA/2026/MREL-115MW</span>
+    <span>TenderPR™ Intelligence | www.tenderpr.in</span>
+    <span>Page 2 of 9</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ PAGE 3 — Eligibility ═══════════════════════════════ -->
+<div class="page">
+  <div class="watermark"></div>
+  <div class="doc-header">
+    <div class="brand">
+      <img class="brand-logo-img" src="assets/tenderpr-logo-horizontal.png" alt="TenderPR™"/>
+      <div class="brand-text">
+        <div class="tagline">India's Premier Tender Intelligence Platform</div>
+        <div class="contact"><span class="ci"><span class="ic">@</span><a href="https://www.tenderpr.in">www.tenderpr.in</a></span><span class="sep">·</span><span class="ci"><span class="ic">✉</span><a href="mailto:info@tenderpr.in">info@tenderpr.in</a></span><span class="sep">·</span><span class="ci"><span class="ic" style="background:#25d366;color:#fff">W</span>WhatsApp 8452941646</span></div>
+      </div>
+    </div>
+    <div class="doc-meta">
+      <div class="report-title">TenderPR™ Sample Report</div>
+      <div class="ref">REF: TPR/MH/SOLAR-OA/2026/MREL-115MW</div>
+      <div class="date">17 March 2026</div>
+      <div><span class="sample-pill">★ SAMPLE — SYNOPSIS PREVIEW</span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sh" style="border-left:4px solid #7c3aed">
+      <span class="snum" style="background:#7c3aed">03</span>
+      <span>Scope of Work — Buyer Obligations</span>
+    </div>
+    <div class="sb">
+      <div class="sec-sub">What the Buyer (Bidder) Must Do — IN SCOPE (Top 6)</div>
+      <div class="risk"><span class="ricon" style="color:#059669">✔</span><span><strong>Purchase contracted solar energy</strong> from MREL's ground-mounted solar PV plants (~115 MW AC) at 6 HHBTMSM interchanges under Open Access framework</span></div>
+      <div class="risk"><span class="ricon" style="color:#059669">✔</span><span><strong>Comply with payment terms</strong> — monthly payments within 15 days at PPA tariff (min ₹3.00/kWh)</span></div>
+      <div class="risk"><span class="ricon" style="color:#059669">✔</span><span><strong>Obtain &amp; maintain LTOA approvals</strong> from SLDC, Distribution Licensee &amp; other authorities at own cost</span></div>
+      <div class="risk"><span class="ricon" style="color:#059669">✔</span><span><strong>Energy scheduling &amp; forecasting</strong> — participate in MSLDC scheduling; handle DSM compliance</span></div>
+      <div class="risk"><span class="ricon" style="color:#059669">✔</span><span><strong>Bear all Open Access charges</strong> — transmission, wheeling, CSS, AS, scheduling charges and statutory levies</span></div>
+      <div class="risk"><span class="ricon" style="color:#059669">✔</span><span><strong>Establish Escrow Account</strong> with scheduled bank; minimum 2 months' estimated energy charges; deposit funds 7 days before invoice due</span></div>
+
+      <div class="gate-banner">
+        <span class="gb-num">6 / 12</span>
+        <span class="gb-text"><strong>Performance Security, MERC compliance, RPO accrual, indemnity, excess-energy &amp; exclusion list</strong> — subscribers only.</span>
+        <a href="#unlock" class="gb-cta">UNLOCK ↗</a>
+      </div>
+
+      <div class="locked-zone">
+        <div class="locked-content tight">
+          <div class="risk"><span class="ricon" style="color:#059669">✔</span><span><strong>Submit PBG ₹11 Lakhs/MW within 10 days of LOA; renewable every 5 years</strong></span></div>
+          <div class="risk"><span class="ricon" style="color:#059669">✔</span><span><strong>Comply with MSEDCL/MSETCL/MERC/MEDA regulations</strong></span></div>
+        </div>
+        <div class="lock-overlay">
+          <div class="lock-icon">🔒</div>
+          <div class="lock-eyebrow">Premium Insights Hidden</div>
+          <div class="lock-title">Full <span class="accent">scope &amp; obligations</span> for subscribers</div>
+          <div class="lock-cta-row">
+            <a href="https://wa.me/918452941646" class="lock-cta">WhatsApp 8452941646</a>
+            <a href="mailto:info@tenderpr.in" class="lock-cta">Subscribe</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sh" style="border-left:4px solid #d97706">
+      <span class="snum" style="background:#d97706">04</span>
+      <span>Eligibility &amp; Qualification Requirements</span>
+    </div>
+    <div class="sb">
+      <div class="sec-sub">General Eligibility — First 6 Conditions</div>
+      <div class="risk"><span class="ricon" style="color:#0891b2">▶</span><span><strong>Entity Type:</strong> Company under Companies Act 1956/2013, Partnership Act 1932, LLP, or Proprietorship registered under Indian law</span></div>
+      <div class="risk"><span class="ricon" style="color:#0891b2">▶</span><span><strong>Debarment / Blacklisting:</strong> Must NOT be debarred or blacklisted by any Govt. agency, PSU, or autonomous organization</span></div>
+      <div class="risk"><span class="ricon" style="color:#0891b2">▶</span><span><strong>Litigation:</strong> Must not be under liquidation, court receivership, or similar proceedings on bid due date</span></div>
+      <div class="risk"><span class="ricon" style="color:#0891b2">▶</span><span><strong>Registrations Required:</strong> GST Registration, Udyog Aadhar; copies submitted with bid</span></div>
+      <div class="risk"><span class="ricon" style="color:#0891b2">▶</span><span><strong>MSRDC Blacklist:</strong> Bidders previously terminated/blacklisted by MSRDC will be summarily rejected</span></div>
+      <div class="risk"><span class="ricon" style="color:#0891b2">▶</span><span><strong>MNRE Compliance:</strong> Declaration confirming compliance with MNRE technical standards required</span></div>
+
+      <div class="gate-banner">
+        <span class="gb-num">6 / 8</span>
+        <span class="gb-text"><strong>Single Bid Rule, Consortium clauses, Technical Qualification grid, Financial criteria &amp; Document checklist —</strong> available in subscriber edition.</span>
+        <a href="#unlock" class="gb-cta">UNLOCK ↗</a>
+      </div>
+
+      <div class="locked-zone">
+        <div class="locked-content">
+          <div class="risk"><span class="ricon" style="color:#0891b2">▶</span><span><strong>Single Bid Rule:</strong> A bidder shall submit only ONE bid; multiple bids disqualify all bids</span></div>
+          <div class="risk"><span class="ricon" style="color:#0891b2">▶</span><span><strong>Consortium/JV:</strong> NOT ALLOWED — Solo bidders only</span></div>
+
+          <div class="sec-sub" style="margin-top:8px">Technical Qualification Criteria</div>
+          <div class="qual-grid">
+            <div class="qbox"><div class="ql">Consumption Compliance</div><div class="qv">≥ 51% of total solar plant energy consumption by buyer</div></div>
+            <div class="qbox"><div class="ql">Energy Demand — Historical</div><div class="qv">Audited consumption + DISCOM bill — last 3 years</div></div>
+            <div class="qbox"><div class="ql">Energy Demand — Forecast</div><div class="qv">Projection report aligned to contracted supply</div></div>
+            <div class="qbox"><div class="ql">Scheduling Capability</div><div class="qv">MSLDC scheduling/forecasting + DSM compliance</div></div>
+          </div>
+
+          <div class="sec-sub">Financial Qualification</div>
+          <table class="kvt fin">
+            <tr><td class="key">Net Worth (Min)</td><td class="fv">₹ 25.00 Lakhs per MW</td></tr>
+            <tr><td class="key">Avg Annual Turnover</td><td class="fv">₹ 50.00 Lakhs per MW (3-yr avg)</td></tr>
+            <tr><td class="key">Audited Financials</td><td class="val">Last 5 years complete audited accounts</td></tr>
+          </table>
+        </div>
+
+        <div class="lock-overlay">
+          <div class="lock-icon">🔒</div>
+          <div class="lock-eyebrow">Qualification Matrix Locked</div>
+          <div class="lock-title">Subscribe to access the <span class="accent">complete eligibility playbook</span></div>
+          <div class="lock-sub">Including holding-company structuring, EMD relaxations, mandatory document register, and the full TenderPR™ qualification scoring matrix.</div>
+          <div class="lock-cta-row">
+            <a href="https://wa.me/918452941646" class="lock-cta wa"><span class="wa-ic"><svg viewBox="0 0 24 24" fill="#25d366" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12.05 21.785h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.002-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884zM20.52 3.449C18.24 1.245 15.24.022 12.045.02 5.463.02.104 5.379.101 11.962c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.652a11.882 11.882 0 005.71 1.447h.005c6.582 0 11.941-5.359 11.944-11.945a11.821 11.821 0 00-3.474-8.401z"/></svg></span><span>WhatsApp 8452941646</span></a>
+            <a href="mailto:info@tenderpr.in" class="lock-cta">Subscribe — info@tenderpr.in</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>REF: TPR/MH/SOLAR-OA/2026/MREL-115MW</span>
+    <span>TenderPR™ Intelligence | www.tenderpr.in</span>
+    <span>Page 3 of 9</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ PAGE 4 — Tech & Financial ═══════════════════════════════ -->
+<div class="page">
+  <div class="watermark"></div>
+  <div class="doc-header">
+    <div class="brand">
+      <img class="brand-logo-img" src="assets/tenderpr-logo-horizontal.png" alt="TenderPR™"/>
+      <div class="brand-text">
+        <div class="tagline">India's Premier Tender Intelligence Platform</div>
+        <div class="contact"><span class="ci"><span class="ic">@</span><a href="https://www.tenderpr.in">www.tenderpr.in</a></span><span class="sep">·</span><span class="ci"><span class="ic">✉</span><a href="mailto:info@tenderpr.in">info@tenderpr.in</a></span><span class="sep">·</span><span class="ci"><span class="ic" style="background:#25d366;color:#fff">W</span>WhatsApp 8452941646</span></div>
+      </div>
+    </div>
+    <div class="doc-meta">
+      <div class="report-title">TenderPR™ Sample Report</div>
+      <div class="ref">REF: TPR/MH/SOLAR-OA/2026/MREL-115MW</div>
+      <div class="date">17 March 2026</div>
+      <div><span class="sample-pill">★ SAMPLE — SYNOPSIS PREVIEW</span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sh" style="border-left:4px solid #0d9488">
+      <span class="snum" style="background:#0d9488">05</span>
+      <span>Technical Specifications</span>
+    </div>
+    <div class="sb">
+      <div class="sec-sub">Solar Plant — First 6 Specifications</div>
+      <table class="kvt">
+        <tr><td class="key">Technology</td><td class="val"><strong>TOPCon Solar PV Panels (DCR — Domestic Content Requirement)</strong></td></tr>
+        <tr><td class="key">Mounting Structure</td><td class="val">Fixed MMS — Ground-Mounted</td></tr>
+        <tr><td class="key">Total Installed Capacity</td><td class="val">~115 MW AC | Max ~117.8 MW AC across 6 ICs</td></tr>
+        <tr><td class="key">Design Life</td><td class="val">25 Years (concurrent with PPA term)</td></tr>
+        <tr><td class="key">Land Type</td><td class="val">Government Land — MREL/MSRDC owner</td></tr>
+        <tr><td class="key">Power Evacuation</td><td class="val">Energy evacuated to nearest substation via open access grid</td></tr>
+      </table>
+
+      <div class="gate-banner">
+        <span class="gb-num">6 / 14</span>
+        <span class="gb-text"><strong>Performance Ratio, CUF, tariff basis, AGU, equipment specs &amp; warranty matrix</strong> — full technical pack reserved for subscribers.</span>
+        <a href="#unlock" class="gb-cta">UNLOCK ↗</a>
+      </div>
+
+      <div class="locked-zone">
+        <div class="locked-content tight">
+          <table class="kvt fin">
+            <tr><td class="key">Performance Ratio (PR)</td><td class="fv">75%</td></tr>
+            <tr><td class="key">CUF (at MSEDCL meter)</td><td class="fv">20.20%</td></tr>
+            <tr><td class="key">Minimum Reserve Tariff</td><td class="fv">₹ 3.00/kWh</td></tr>
+            <tr><td class="key">Excess Energy</td><td class="val">Beyond 110% of contracted units — FREE</td></tr>
+            <tr><td class="key">Annual Guaranteed Units</td><td class="val">Per IC schedule (refer PPA)</td></tr>
+          </table>
+        </div>
+        <div class="lock-overlay">
+          <div class="lock-icon">🔒</div>
+          <div class="lock-eyebrow">Performance Data Restricted</div>
+          <div class="lock-title">Full technical pack — <span class="accent">subscribers only</span></div>
+          <div class="lock-sub">Performance ratios, CUF benchmarks, equipment standards and warranty matrix unlocked with subscription.</div>
+          <div class="lock-cta-row">
+            <a href="https://wa.me/918452941646" class="lock-cta wa"><span class="wa-ic"><svg viewBox="0 0 24 24" fill="#25d366" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12.05 21.785h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.002-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884zM20.52 3.449C18.24 1.245 15.24.022 12.045.02 5.463.02.104 5.379.101 11.962c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.652a11.882 11.882 0 005.71 1.447h.005c6.582 0 11.941-5.359 11.944-11.945a11.821 11.821 0 00-3.474-8.401z"/></svg></span><span>WhatsApp 8452941646</span></a>
+            <a href="mailto:info@tenderpr.in" class="lock-cta">Subscribe</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sh" style="border-left:4px solid #b45309">
+      <span class="snum" style="background:#b45309">06</span>
+      <span>Financial &amp; Commercial Details</span>
+    </div>
+    <div class="sb">
+      <div class="sec-sub">Fees, EMD &amp; Security — First 6 Items</div>
+      <table class="kvt fin">
+        <tr><td class="key">Tender Document Fee</td><td class="fv">₹ 10,000 + GST 18% (Non-refundable)</td></tr>
+        <tr><td class="key">Tender Processing Fee</td><td class="fv">₹ 50,000 + GST 18% (Non-refundable)</td></tr>
+        <tr><td class="key">EMD (Earnest Money Deposit)</td><td class="fv">₹ 50,000 per MW — Online via SBI gateway</td></tr>
+        <tr><td class="key">Performance Security (PBG)</td><td class="fv">₹ 11 Lakhs per MW — 5-yr renewable BG</td></tr>
+        <tr><td class="key">Base / Reserve Tariff</td><td class="fv">₹ 3.00/kWh — Bids below REJECTED</td></tr>
+        <tr><td class="key">Price Basis</td><td class="fv">FIXED TARIFF — 25-yr lock-in, no escalation</td></tr>
+      </table>
+
+      <div class="gate-banner">
+        <span class="gb-num">6 / 14</span>
+        <span class="gb-text"><strong>Bank details, PBG release conditions, late-payment surcharge, escrow rules, GST structure, LD &amp; termination compensation</strong> — locked.</span>
+        <a href="#unlock" class="gb-cta">UNLOCK ↗</a>
+      </div>
+
+      <div class="locked-zone">
+        <div class="locked-content tight">
+          <table class="kvt fin">
+            <tr><td class="key">Late Payment Surcharge</td><td class="fv">1.25% per month (pro-rata)</td></tr>
+            <tr><td class="key">Escrow Account Requirement</td><td class="val">Min 2 months' estimated energy charges</td></tr>
+            <tr><td class="key">Termination Compensation</td><td class="val">NPV @ 9% of remaining payments</td></tr>
+            <tr><td class="key">Estimated Project Cost</td><td class="val">~₹450–550 Cr (TenderPR™ Estimate)</td></tr>
+          </table>
+        </div>
+        <div class="lock-overlay">
+          <div class="lock-icon">🔒</div>
+          <div class="lock-eyebrow">Commercial Engine Locked</div>
+          <div class="lock-title">Get the full <span class="accent">cost &amp; risk model</span></div>
+          <div class="lock-sub">Subscribers receive late-payment penalties, escrow mechanics, termination NPV models and full GST structure.</div>
+          <div class="lock-cta-row">
+            <a href="https://wa.me/918452941646" class="lock-cta wa"><span class="wa-ic"><svg viewBox="0 0 24 24" fill="#25d366" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12.05 21.785h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.002-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884zM20.52 3.449C18.24 1.245 15.24.022 12.045.02 5.463.02.104 5.379.101 11.962c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.652a11.882 11.882 0 005.71 1.447h.005c6.582 0 11.941-5.359 11.944-11.945a11.821 11.821 0 00-3.474-8.401z"/></svg></span><span>WhatsApp 8452941646</span></a>
+            <a href="mailto:info@tenderpr.in" class="lock-cta">Subscribe</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>REF: TPR/MH/SOLAR-OA/2026/MREL-115MW</span>
+    <span>TenderPR™ Intelligence | www.tenderpr.in</span>
+    <span>Page 4 of 9</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ PAGE 5 — Risks & Contacts ═══════════════════════════════ -->
+<div class="page">
+  <div class="watermark"></div>
+  <div class="doc-header">
+    <div class="brand">
+      <img class="brand-logo-img" src="assets/tenderpr-logo-horizontal.png" alt="TenderPR™"/>
+      <div class="brand-text">
+        <div class="tagline">India's Premier Tender Intelligence Platform</div>
+        <div class="contact"><span class="ci"><span class="ic">@</span><a href="https://www.tenderpr.in">www.tenderpr.in</a></span><span class="sep">·</span><span class="ci"><span class="ic">✉</span><a href="mailto:info@tenderpr.in">info@tenderpr.in</a></span><span class="sep">·</span><span class="ci"><span class="ic" style="background:#25d366;color:#fff">W</span>WhatsApp 8452941646</span></div>
+      </div>
+    </div>
+    <div class="doc-meta">
+      <div class="report-title">TenderPR™ Sample Report</div>
+      <div class="ref">REF: TPR/MH/SOLAR-OA/2026/MREL-115MW</div>
+      <div class="date">17 March 2026</div>
+      <div><span class="sample-pill">★ SAMPLE — SYNOPSIS PREVIEW</span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sh" style="border-left:4px solid #dc2626">
+      <span class="snum" style="background:#dc2626">07</span>
+      <span>Key Risk Factors &amp; Buyer Obligations</span>
+    </div>
+    <div class="sb">
+      <div class="sec-sub">First 6 Critical Risks</div>
+      <div class="risk"><span class="ricon">⚠</span><span><strong>Fixed Tariff for 25 Years — No Escalation:</strong> Tariff quoted at bid is locked for full PPA term. Buyer bears risk of market evolution &amp; future tariff reductions.</span></div>
+      <div class="risk"><span class="ricon">⚠</span><span><strong>Open Access Charge Volatility — Entirely on Buyer:</strong> All transmission, wheeling, CSS, AS &amp; regulatory levies borne by Buyer; subject to MERC revision.</span></div>
+      <div class="risk"><span class="ricon">⚠</span><span><strong>LTOA Approval Risk — Buyer's Sole Responsibility:</strong> Failure to obtain/renew LTOA does not excuse the Buyer from PPA payment obligations.</span></div>
+      <div class="risk"><span class="ricon">⚠</span><span><strong>Non-Drawal Penalty &amp; 51% Consumption Obligation:</strong> Under-consumption without valid reason triggers financial penalties.</span></div>
+      <div class="risk"><span class="ricon">⚠</span><span><strong>Authority's Right to Cancel Without Cause:</strong> MREL may annul bidding process at any stage without liability; only EMD returned.</span></div>
+      <div class="risk"><span class="ricon">⚠</span><span><strong>Performance Bank Guarantee — Continuous Obligation:</strong> ₹11 Lakhs/MW must remain valid for entire 25-year PPA; renewal every 5 years.</span></div>
+
+      <div class="gate-banner">
+        <span class="gb-num">6 / 12</span>
+        <span class="gb-text"><strong>Curtailment risk, termination compensation, change-in-law, assignment lock-in, escrow risk, multi-site logistics</strong> — premium risks.</span>
+        <a href="#unlock" class="gb-cta">UNLOCK ↗</a>
+      </div>
+
+      <div class="locked-zone">
+        <div class="locked-content">
+          <div class="risk"><span class="ricon">⚠</span><span><strong>Curtailment / Grid Risk:</strong> Seller not liable for reduction due to SLDC/RLDC/CTU instructions — treated as Grid Risk allocated to Buyer.</span></div>
+          <div class="risk"><span class="ricon">⚠</span><span><strong>Termination Compensation Liability:</strong> NPV @ 9% of all remaining 25-yr PPA payments due within 30 days of termination notice.</span></div>
+          <div class="risk"><span class="ricon">⚠</span><span><strong>Change in Law — Partial Protection:</strong> Income/withholding tax changes excluded.</span></div>
+          <div class="risk"><span class="ricon">⚠</span><span><strong>Assignment Restriction — 25-Year Lock-In</strong></span></div>
+          <div class="risk"><span class="ricon">⚠</span><span><strong>Escrow Account Maintenance Risk</strong></span></div>
+          <div class="risk"><span class="ricon">⚠</span><span><strong>Multi-Site Geography Risk — 6 Locations / 701 km</strong></span></div>
+        </div>
+        <div class="lock-overlay">
+          <div class="lock-icon">🔒</div>
+          <div class="lock-eyebrow">Risk Library Locked</div>
+          <div class="lock-title">Premium risk briefings — <span class="accent">subscribers only</span></div>
+          <div class="lock-sub">Each risk is rated, mitigated and mapped to PPA clauses inside the subscriber edition.</div>
+          <div class="lock-cta-row">
+            <a href="https://wa.me/918452941646" class="lock-cta wa"><span class="wa-ic"><svg viewBox="0 0 24 24" fill="#25d366" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12.05 21.785h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.002-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884zM20.52 3.449C18.24 1.245 15.24.022 12.045.02 5.463.02.104 5.379.101 11.962c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.652a11.882 11.882 0 005.71 1.447h.005c6.582 0 11.941-5.359 11.944-11.945a11.821 11.821 0 00-3.474-8.401z"/></svg></span><span>WhatsApp 8452941646</span></a>
+            <a href="mailto:info@tenderpr.in" class="lock-cta">Subscribe</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sh" style="border-left:4px solid #6366f1">
+      <span class="snum" style="background:#6366f1">08</span>
+      <span>Contact &amp; Portal Details</span>
+    </div>
+    <div class="sb" style="position:relative">
+      <table class="kvt">
+        <tr><td class="key">Tender Portal</td><td class="val">https://mahatenders.gov.in</td></tr>
+        <tr><td class="key">Authority</td><td class="val">Director, Mahasamruddhi Renewable Energy Limited (MREL)</td></tr>
+        <tr><td class="key">Phone</td><td class="val">022-26517966 | 022-26517900</td></tr>
+        <tr><td class="key">Technical Queries</td><td class="val">CGM (Environment) — cgmenv@msrdc.in</td></tr>
+        <tr><td class="key">Pre-Bid Venue</td><td class="val">Kohinoor Square, 21st Floor, Dadar West, Mumbai</td></tr>
+        <tr><td class="key">Portal Helpdesk</td><td class="val">0120-4200462 | 0120-4001002 | 0120-6277787</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>REF: TPR/MH/SOLAR-OA/2026/MREL-115MW</span>
+    <span>TenderPR™ Intelligence | www.tenderpr.in</span>
+    <span>Page 5 of 9</span>
+  </div>
+</div>
+
+<!-- (archived page 6 markup removed) -->
+
+<!-- ═══════════════════════════════ PAGE 6 (was 7) — Comparable + Corrigendum ═══════════════════════════════ -->
+<div class="page">
+  <div class="watermark"></div>
+  <div class="doc-header">
+    <div class="brand">
+      <img class="brand-logo-img" src="assets/tenderpr-logo-horizontal.png" alt="TenderPR™"/>
+      <div class="brand-text">
+        <div class="tagline">India's Premier Tender Intelligence Platform</div>
+        <div class="contact"><span class="ci"><span class="ic">@</span><a href="https://www.tenderpr.in">www.tenderpr.in</a></span><span class="sep">·</span><span class="ci"><span class="ic">✉</span><a href="mailto:info@tenderpr.in">info@tenderpr.in</a></span><span class="sep">·</span><span class="ci"><span class="ic" style="background:#25d366;color:#fff">W</span>WhatsApp 8452941646</span></div>
+      </div>
+    </div>
+    <div class="doc-meta">
+      <div class="report-title">Bidding Intelligence Analysis</div>
+      <div class="ref">REF: TPR/MH/SOLAR-OA/2026/MREL-115MW</div>
+      <div class="date">17 March 2026</div>
+      <div><span class="sample-pill">★ SAMPLE — SYNOPSIS PREVIEW</span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sh" style="border-left:4px solid #d97706">
+      <span class="snum" style="background:#d97706">09</span>
+      <span>Corrigendum / Amendment History</span>
+    </div>
+    <div class="sb">
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;gap:10px;font-size:10.5px;align-items:flex-start">
+          <span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:9px;white-space:nowrap">26 Feb 2026</span>
+          <span><strong>Tender Published:</strong> Original RFP issued by MREL/MSRDC, uploaded to mahatenders.gov.in.</span>
+        </div>
+        <div style="display:flex;gap:10px;font-size:10.5px;align-items:flex-start">
+          <span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:9px;white-space:nowrap">13 Mar 2026</span>
+          <span><strong>Pre-Bid Meeting:</strong> Held at Kohinoor Square, Dadar West, Mumbai, 15:00 IST.</span>
+        </div>
+        <div style="display:flex;gap:10px;font-size:10.5px;align-items:flex-start">
+          <span style="background:#fef2f2;color:#b91c1c;padding:2px 8px;border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:9px;white-space:nowrap">17 Mar 2026</span>
+          <span><strong>No Corrigendum Issued:</strong> All original dates &amp; conditions remain. Monitor mahatenders.gov.in for amendments.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sh" style="border-left:4px solid #7c3aed">
+      <span class="snum" style="background:#7c3aed">11</span>
+      <span>Comparable Tender Analysis — Open Access Solar PPA (H1)</span>
+    </div>
+    <div class="sb">
+      <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:4px;padding:8px 11px;margin-bottom:8px;font-size:9.5px;color:#78350f">
+        <strong>METHODOLOGY:</strong> H1 (Highest Tariff) tender — sale of power by generator to buyers. Similarity threshold ≥70%. L1 equivalent = H1 in this context. Showing 1 comparable tender — 4 more reserved for subscribers.
+      </div>
+
+      <!-- Comparable 1 — visible -->
+      <div class="comp-card">
+        <div class="comp-head">
+          <span class="comp-title">MSEDCL Open Access Solar Power — Tariff Discovery (Maharashtra)</span>
+          <span class="comp-sim" style="background:#7c3aed">SIMILARITY: 86%</span>
+        </div>
+        <div style="padding:8px 11px">
+          <table class="kvt">
+            <tr><td class="key">Year</td><td class="val">2023–24</td></tr>
+            <tr><td class="key">Department</td><td class="val">Maharashtra State Electricity Distribution Company Ltd. (MSEDCL)</td></tr>
+            <tr><td class="key">Subject Scope</td><td class="val">Procurement of solar power under Open Access from ground-mounted plants in Maharashtra — tariff-based bidding</td></tr>
+            <tr><td class="key">Tariff Range</td><td class="val">~₹ 3.20 – 3.80/kWh (market range)</td></tr>
+            <tr><td class="key">Reason for Similarity</td><td class="val">Same state, same OA framework, same MERC regulations, similar capacity bands</td></tr>
+          </table>
+          <div style="margin-top:6px;display:flex;align-items:center;gap:10px;font-size:9.5px">
+            <span style="color:#6b7280;font-family:'IBM Plex Mono',monospace;font-size:8px">SCORE 86%</span>
+            <div class="score-bar-wrap" style="width:180px"><div class="score-bar-fill" style="width:86%;background:#7c3aed"></div></div>
+            <span style="color:#374151">Scope: 35/40 | Size: 28/30 | Complexity: 23/30</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gate-banner">
+        <span class="gb-num">1 / 5</span>
+        <span class="gb-text"><strong>4 more comparable tenders</strong> — SECI 500 MW · NHAI Highway Solar · MAHAGENCO OA Supply · GUVNL Tariff Bidding — full analysis premium-only.</span>
+        <a href="#unlock" class="gb-cta">UNLOCK ↗</a>
+      </div>
+
+      <div class="locked-zone">
+        <div class="locked-content">
+          <div class="comp-card">
+            <div class="comp-head">
+              <span class="comp-title">SECI — 500 MW Solar Power Open Access PPA</span>
+              <span class="comp-sim" style="background:#0d9488">SIMILARITY: 81%</span>
+            </div>
+            <div style="padding:8px 11px"><table class="kvt"><tr><td class="key">Year</td><td class="val">2023</td></tr><tr><td class="key">Department</td><td class="val">Solar Energy Corporation of India (SECI)</td></tr><tr><td class="key">Tariff Range</td><td class="val">₹2.85–3.50/kWh</td></tr></table></div>
+          </div>
+          <div class="comp-card">
+            <div class="comp-head">
+              <span class="comp-title">NHAI / NWDA — Solar Power at Highway Interchanges</span>
+              <span class="comp-sim" style="background:#b45309">SIMILARITY: 78%</span>
+            </div>
+            <div style="padding:8px 11px"><table class="kvt"><tr><td class="key">Year</td><td class="val">2022–23</td></tr><tr><td class="key">Tariff Range</td><td class="val">₹3.10–3.60/kWh</td></tr></table></div>
+          </div>
+          <div class="comp-card">
+            <div class="comp-head">
+              <span class="comp-title">MAHAGENCO — Open Access Solar Supply (Maharashtra)</span>
+              <span class="comp-sim" style="background:#0891b2">SIMILARITY: 75%</span>
+            </div>
+            <div style="padding:8px 11px"><table class="kvt"><tr><td class="key">Year</td><td class="val">2024</td></tr><tr><td class="key">Tariff Range</td><td class="val">₹3.30–4.10/kWh</td></tr></table></div>
+          </div>
+          <div class="comp-card">
+            <div class="comp-head">
+              <span class="comp-title">GUVNL — Solar Power Open Access Tariff Bidding (Gujarat)</span>
+              <span class="comp-sim" style="background:#6366f1">SIMILARITY: 72%</span>
+            </div>
+            <div style="padding:8px 11px"><table class="kvt"><tr><td class="key">Year</td><td class="val">2023</td></tr><tr><td class="key">Tariff Range</td><td class="val">₹3.00–3.70/kWh</td></tr></table></div>
+          </div>
+        </div>
+
+        <div class="lock-overlay">
+          <div class="lock-icon">🔒</div>
+          <div class="lock-eyebrow">Comparables Vault</div>
+          <div class="lock-title">Full <span class="accent">comparable-tender intelligence</span> — subscribers only</div>
+          <div class="lock-sub">Cross-referenced H1 discovery prices, awarded tariffs, and similarity scoring — across 5+ analogous Indian Open-Access tenders.</div>
+          <div class="lock-cta-row">
+            <a href="https://wa.me/918452941646" class="lock-cta wa"><span class="wa-ic"><svg viewBox="0 0 24 24" fill="#25d366" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12.05 21.785h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.002-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884zM20.52 3.449C18.24 1.245 15.24.022 12.045.02 5.463.02.104 5.379.101 11.962c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.652a11.882 11.882 0 005.71 1.447h.005c6.582 0 11.941-5.359 11.944-11.945a11.821 11.821 0 00-3.474-8.401z"/></svg></span><span>WhatsApp 8452941646</span></a>
+            <a href="mailto:info@tenderpr.in" class="lock-cta">Subscribe — info@tenderpr.in</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>REF: TPR/MH/SOLAR-OA/2026/MREL-115MW</span>
+    <span>TenderPR™ Intelligence | www.tenderpr.in</span>
+    <span>Page 7 of 9</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ PAGE 8 — Executive Summary ═══════════════════════════════ -->
+<div class="page">
+  <div class="watermark"></div>
+  <div class="doc-header">
+    <div class="brand">
+      <img class="brand-logo-img" src="assets/tenderpr-logo-horizontal.png" alt="TenderPR™"/>
+      <div class="brand-text">
+        <div class="tagline">India's Premier Tender Intelligence Platform</div>
+        <div class="contact"><span class="ci"><span class="ic">@</span><a href="https://www.tenderpr.in">www.tenderpr.in</a></span><span class="sep">·</span><span class="ci"><span class="ic">✉</span><a href="mailto:info@tenderpr.in">info@tenderpr.in</a></span><span class="sep">·</span><span class="ci"><span class="ic" style="background:#25d366;color:#fff">W</span>WhatsApp 8452941646</span></div>
+      </div>
+    </div>
+    <div class="doc-meta">
+      <div class="report-title">Executive Summary Dashboard</div>
+      <div class="ref">REF: TPR/MH/SOLAR-OA/2026/MREL-115MW</div>
+      <div class="date">17 March 2026</div>
+      <div><span class="sample-pill">★ SAMPLE — SYNOPSIS PREVIEW</span></div>
+    </div>
+  </div>
+
+  <div class="section" style="margin-bottom:9px">
+    <div class="sh" style="border-left:4px solid #059669">
+      <span class="snum" style="background:#059669">10</span>
+      <span>Current Tender Status</span>
+    </div>
+    <div class="sb">
+      <div style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:4px;padding:9px 12px;font-size:11.5px;font-weight:700;color:#166534;display:flex;align-items:center;gap:10px">
+        <span style="font-size:18px">✅</span>
+        <span>ACTIVE — Bid Due Date: 24 April 2026, 15:00 Hrs IST | Physical: 24 Apr 2026, 17:00 Hrs IST</span>
+      </div>
+      <div style="margin-top:7px">
+        <table class="kvt">
+          <tr><td class="key">Status</td><td class="val"><strong style="color:#059669">ACTIVE</strong> — No postponement as of 17 March 2026</td></tr>
+          <tr><td class="key">Days Remaining</td><td class="val"><strong>38 days</strong> until bid due date</td></tr>
+          <tr><td class="key">Next Milestone</td><td class="val"><strong>24 April 2026, 15:00 Hrs IST</strong> — Online Bid Submission</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:linear-gradient(135deg,#1a1a2e 0%,#252548 100%);border-radius:6px;padding:12px 16px;margin-bottom:10px;color:#e8b84b;font-family:'Instrument Serif',serif;font-style:italic;font-size:17px;text-align:center;border:1px solid #e8b84b">
+    Executive Summary — MREL Solar Power Open Access RFP 2026
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:7px;margin-bottom:9px">
+    <div style="border:1px solid #e5e7eb;border-radius:5px;padding:9px 11px;border-top:3px solid #1a1a2e;text-align:center">
+      <div style="font-size:8px;color:#9ca3af;font-family:'IBM Plex Mono',monospace;text-transform:uppercase">Total Capacity</div>
+      <div style="font-size:18px;font-weight:700;color:#1a1a2e;margin:2px 0">~115 MW</div>
+      <div style="font-size:9px;color:#6b7280">AC Ground-Mounted</div>
+    </div>
+    <div style="border:1px solid #e5e7eb;border-radius:5px;padding:9px 11px;border-top:3px solid #e8b84b;text-align:center">
+      <div style="font-size:8px;color:#9ca3af;font-family:'IBM Plex Mono',monospace;text-transform:uppercase">Reserve Tariff</div>
+      <div style="font-size:18px;font-weight:700;color:#b45309;margin:2px 0">₹3.00</div>
+      <div style="font-size:9px;color:#6b7280">Per kWh (Floor)</div>
+    </div>
+    <div style="border:1px solid #e5e7eb;border-radius:5px;padding:9px 11px;border-top:3px solid #059669;text-align:center">
+      <div style="font-size:8px;color:#9ca3af;font-family:'IBM Plex Mono',monospace;text-transform:uppercase">PPA Duration</div>
+      <div style="font-size:18px;font-weight:700;color:#059669;margin:2px 0">25 Yrs</div>
+      <div style="font-size:9px;color:#6b7280">Fixed Tariff</div>
+    </div>
+    <div style="border:1px solid #e5e7eb;border-radius:5px;padding:9px 11px;border-top:3px solid #dc2626;text-align:center">
+      <div style="font-size:8px;color:#9ca3af;font-family:'IBM Plex Mono',monospace;text-transform:uppercase">Bid Deadline</div>
+      <div style="font-size:14px;font-weight:700;color:#dc2626;margin:2px 0">24 Apr 2026</div>
+      <div style="font-size:9px;color:#6b7280">15:00 Hrs IST Online</div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:9px">
+    <div style="border:1px solid #e5e7eb;border-radius:5px;overflow:hidden">
+      <div style="background:#f8f9fa;padding:6px 11px;border-bottom:1px solid #e5e7eb;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#374151">Financial Commitments (Top 6)</div>
+      <div style="padding:7px 11px">
+        <table class="kvt">
+          <tr><td class="key">Tender Fee</td><td class="fv">₹10,000 + GST</td></tr>
+          <tr><td class="key">Processing Fee</td><td class="fv">₹50,000 + GST</td></tr>
+          <tr><td class="key">EMD</td><td class="fv">₹50,000/MW</td></tr>
+          <tr><td class="key">PBG</td><td class="fv">₹11 Lakhs/MW (25 yrs)</td></tr>
+          <tr><td class="key">Late Payment</td><td class="fv">1.25%/month</td></tr>
+          <tr><td class="key">Termination</td><td class="fv">NPV @ 9%</td></tr>
+        </table>
+      </div>
+    </div>
+    <div style="border:1px solid #e5e7eb;border-radius:5px;overflow:hidden;background:#fffbeb">
+      <div style="background:#1a1a2e;padding:6px 11px;color:#e8b84b;font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700">★ TENDERPR™ RECOMMENDED STRATEGY</div>
+      <div style="padding:7px 11px">
+        <table class="kvt">
+          <tr><td class="key">Target Tariff</td><td class="fv">₹3.55 – ₹3.75/kWh</td></tr>
+          <tr><td class="key">Win Probability</td><td class="fv">68–73% (allocation)</td></tr>
+          <tr><td class="key">Effective Landed Cost</td><td class="fv">~₹6.35–7.25/kWh (incl. OA)</td></tr>
+          <tr><td class="key">Grid Savings vs MSEDCL</td><td class="fv">₹1.25–3.15/kWh</td></tr>
+          <tr><td class="key">Market Signal</td><td class="fv">Premium — bid above ₹3.50</td></tr>
+          <tr><td class="key">Strategy Confidence</td><td class="fv">★★★★☆ (HIGH)</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div style="border:1px solid #e5e7eb;border-radius:5px;overflow:hidden;margin-bottom:8px">
+    <div style="background:#1a1a2e;padding:6px 12px;color:#e8b84b;font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;letter-spacing:.5px">SUBMISSION READINESS CHECKLIST — TOP 6</div>
+    <div style="padding:9px 13px;display:grid;grid-template-columns:1fr 1fr;gap:3px">
+      <div style="display:flex;align-items:flex-start;gap:6px;font-size:10.5px"><span style="color:#059669;font-size:12px">☐</span><span>Class III DSC obtained in authorized signatory name</span></div>
+      <div style="display:flex;align-items:flex-start;gap:6px;font-size:10.5px"><span style="color:#059669;font-size:12px">☐</span><span>Registered on mahatenders.gov.in</span></div>
+      <div style="display:flex;align-items:flex-start;gap:6px;font-size:10.5px"><span style="color:#059669;font-size:12px">☐</span><span>Tender Document Fee ₹10,000 + GST paid online</span></div>
+      <div style="display:flex;align-items:flex-start;gap:6px;font-size:10.5px"><span style="color:#059669;font-size:12px">☐</span><span>Processing Fee ₹50,000 + GST paid online</span></div>
+      <div style="display:flex;align-items:flex-start;gap:6px;font-size:10.5px"><span style="color:#059669;font-size:12px">☐</span><span>EMD @ ₹50,000/MW paid via SBI gateway</span></div>
+      <div style="display:flex;align-items:flex-start;gap:6px;font-size:10.5px"><span style="color:#059669;font-size:12px">☐</span><span>3 years audited financials + 5 years annual accounts</span></div>
+    </div>
+    <div class="gate-banner" style="margin:0;border-radius:0;border-left:none;border-right:none;border-bottom:none">
+      <span class="gb-num">6 / 16</span>
+      <span class="gb-text"><strong>10 more checklist items</strong> + Forms FORM-1 → FORM-13 + Locations annexure — premium only.</span>
+      <a href="#unlock" class="gb-cta">UNLOCK ↗</a>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    <strong>DISCLAIMER —</strong> This report is prepared by TenderPR™ Intelligence based on RFP dated 26 February 2026 issued by MREL/MSRDC. All schedule dates, financial figures (EMD, PBG, tariff) and conditions must be confirmed from mahatenders.gov.in and official MREL communications. Bidders must independently assess regulatory compliance, open access eligibility and energy demand sufficiency. <strong>For internal evaluation only — always refer to official tender documents for binding requirements.</strong> TenderPR™ does not guarantee allocation or commercial outcomes.
+  </div>
+
+  <div class="page-footer">
+    <span>REF: TPR/MH/SOLAR-OA/2026/MREL-115MW</span>
+    <span>TenderPR™ Intelligence | www.tenderpr.in</span>
+    <span>Page 8 of 9</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ PAGE 14 — UNLOCK / SUBSCRIBE / QR ═══════════════════════════════ -->
+<div class="page" id="unlock">
+  <div class="watermark"></div>
+  <div class="doc-header">
+    <div class="brand">
+      <img class="brand-logo-img" src="assets/tenderpr-logo-horizontal.png" alt="TenderPR™"/>
+      <div class="brand-text">
+        <div class="tagline">India's Premier Tender Intelligence Platform</div>
+        <div class="contact"><span class="ci"><span class="ic">@</span><a href="https://www.tenderpr.in">www.tenderpr.in</a></span><span class="sep">·</span><span class="ci"><span class="ic">✉</span><a href="mailto:info@tenderpr.in">info@tenderpr.in</a></span><span class="sep">·</span><span class="ci"><span class="ic" style="background:#25d366;color:#fff">W</span>WhatsApp 8452941646</span></div>
+      </div>
+    </div>
+    <div class="doc-meta">
+      <div class="report-title">Subscribe to TenderPR™</div>
+      <div class="ref">REF: TPR/MH/SOLAR-OA/2026/MREL-115MW</div>
+      <div class="date">17 March 2026</div>
+      <div><span class="sample-pill">★ SAMPLE — SYNOPSIS PREVIEW</span></div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div style="background:linear-gradient(135deg,#0a0f24 0%,#1a1a2e 55%,#252548 100%);border-radius:8px;padding:22px 26px;color:#fff;margin-bottom:14px;border:1.5px solid #e8b84b;position:relative;overflow:hidden">
+    <div style="position:absolute;right:-30px;top:-30px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(232,184,75,.18) 0%,rgba(232,184,75,0) 70%)"></div>
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:3px;color:#e8b84b;text-transform:uppercase;font-weight:700">★ Premium Subscription</div>
+    <div style="font-family:'Instrument Serif',serif;font-style:italic;font-size:34px;line-height:1.1;color:#fff;margin-top:6px">Unlock the full <span style="color:#e8b84b">TenderPR™</span> intelligence.</div>
+    <div style="font-size:12px;color:#cbd5e1;margin-top:8px;max-width:520px;line-height:1.55">This sample shows the first 6 entries of every section. Subscribers receive the complete report — every clause, every comparable, every win-probability tier — delivered as a print-ready PDF and editable HTML.</div>
+  </div>
+
+  <!-- VALUE GRID -->
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px">
+    <div style="border:1px solid #e5e7eb;border-radius:6px;padding:11px 12px;border-top:3px solid #1a1a2e">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:8.5px;color:#9ca3af;letter-spacing:.7px;text-transform:uppercase">FULL REPORT</div>
+      <div style="font-family:'Instrument Serif',serif;font-size:20px;color:#1a1a2e;margin-top:2px">14 pages</div>
+      <div style="font-size:9.5px;color:#6b7280;margin-top:2px">Complete synopsis with no redactions</div>
+    </div>
+    <div style="border:1px solid #e5e7eb;border-radius:6px;padding:11px 12px;border-top:3px solid #b45309">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:8.5px;color:#9ca3af;letter-spacing:.7px;text-transform:uppercase">BID STRATEGY</div>
+      <div style="font-family:'Instrument Serif',serif;font-size:20px;color:#b45309;margin-top:2px">H1 / L1</div>
+      <div style="font-size:9.5px;color:#6b7280;margin-top:2px">Tariff window with win probability</div>
+    </div>
+    <div style="border:1px solid #e5e7eb;border-radius:6px;padding:11px 12px;border-top:3px solid #059669">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:8.5px;color:#9ca3af;letter-spacing:.7px;text-transform:uppercase">COMPARABLES</div>
+      <div style="font-family:'Instrument Serif',serif;font-size:20px;color:#059669;margin-top:2px">5+ tenders</div>
+      <div style="font-size:9.5px;color:#6b7280;margin-top:2px">Similarity scored, fully unlocked</div>
+    </div>
+    <div style="border:1px solid #e5e7eb;border-radius:6px;padding:11px 12px;border-top:3px solid #dc2626">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:8.5px;color:#9ca3af;letter-spacing:.7px;text-transform:uppercase">DELIVERY</div>
+      <div style="font-family:'Instrument Serif',serif;font-size:20px;color:#dc2626;margin-top:2px">3–7 days</div>
+      <div style="font-size:9.5px;color:#6b7280;margin-top:2px">PDF + editable HTML</div>
+    </div>
+  </div>
+
+  <!-- CONTACT GRID: WhatsApp tab + QR + Promo card -->
+  <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:10px;margin-bottom:12px">
+
+    <!-- WhatsApp + email -->
+    <div style="border:1px solid #1faa54;border-radius:8px;overflow:hidden;background:#fff">
+      <div style="background:linear-gradient(135deg,#25d366 0%,#1faa54 100%);padding:12px 14px;color:#fff;display:flex;align-items:center;gap:10px">
+        <div style="width:38px;height:38px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center">
+          <!-- WhatsApp glyph -->
+          <svg width="22" height="22" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 3C9 3 3.5 8.5 3.5 15.4c0 2.5.7 4.8 1.9 6.8L3 29l7.1-2.3c1.9 1 4.1 1.6 6.4 1.6 6.9 0 12.5-5.5 12.5-12.4S22.9 3 16 3zm0 22.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4.2 1.4 1.4-4.1-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.6 0-5.7 4.7-10.4 10.4-10.4 2.8 0 5.4 1.1 7.4 3 2 1.9 3 4.5 3 7.3.1 5.8-4.6 10.5-10.4 10.5z" fill="#25d366"/>
+            <path d="M22.1 18.5c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7.1-.1.3-.4.5-.6.2-.2.2-.3.4-.5.1-.2.1-.4 0-.5-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1.1 1-1.1 2.5s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.3 4.6.7.3 1.3.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.3z" fill="#25d366"/>
+          </svg>
+        </div>
+        <div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:1.5px;opacity:.85">CHAT INSTANTLY · WHATSAPP</div>
+          <div style="font-family:'DM Sans',sans-serif;font-weight:700;font-size:22px;letter-spacing:.5px">+91 8452 941 646</div>
+        </div>
+      </div>
+      <div style="padding:14px 16px">
+        <div style="font-size:11px;color:#374151;line-height:1.55">Send a single message — <strong>"Subscribe TenderPR™"</strong> — to start. We respond within 1 business hour with subscription tiers tailored to your sector (RE, EPC, Infra, Transmission).</div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:10px">
+          <a href="https://wa.me/918452941646" class="wa-pill" style="font-size:11px;padding:7px 14px"><span class="wa-ic"><svg viewBox="0 0 24 24" fill="#25d366" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12.05 21.785h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.002-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884zM20.52 3.449C18.24 1.245 15.24.022 12.045.02 5.463.02.104 5.379.101 11.962c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.652a11.882 11.882 0 005.71 1.447h.005c6.582 0 11.941-5.359 11.944-11.945a11.821 11.821 0 00-3.474-8.401z"/></svg></span> WhatsApp Now</a>
+          <a href="mailto:info@tenderpr.in" style="display:inline-flex;align-items:center;gap:6px;background:#1a1a2e;color:#e8b84b;font-weight:700;font-size:11px;padding:7px 14px;border-radius:30px;text-decoration:none">✉ info@tenderpr.in</a>
+          <span style="display:inline-flex;align-items:center;gap:6px;background:#f3f4f6;color:#374151;font-size:11px;padding:7px 14px;border-radius:30px;font-family:'IBM Plex Mono',monospace">🌐 www.tenderpr.in</span>
+        </div>
+
+        <div style="margin-top:12px;padding-top:10px;border-top:1px dashed #e5e7eb">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:8.5px;color:#9ca3af;letter-spacing:.7px;text-transform:uppercase;font-weight:700">What you get with every report ( As per Subscription Plan)</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:6px">
+            <div style="font-size:10px;color:#374151;display:flex;gap:5px"><span style="color:#059669">✓</span><span>Full §01–§12 with all clauses unlocked</span></div>
+            <div style="font-size:10px;color:#374151;display:flex;gap:5px"><span style="color:#059669">✓</span><span>Comparable Tender Vault (5+)</span></div>
+            <div style="font-size:10px;color:#374151;display:flex;gap:5px"><span style="color:#059669">✓</span><span>H1/L1 bid strategy with win-probability</span></div>
+            <div style="font-size:10px;color:#374151;display:flex;gap:5px"><span style="color:#059669">✓</span><span>Submission readiness checklist</span></div>
+            <div style="font-size:10px;color:#374151;display:flex;gap:5px"><span style="color:#059669">✓</span><span>Risk register with mitigations</span></div>
+            <div style="font-size:10px;color:#374151;display:flex;gap:5px"><span style="color:#059669">✓</span><span>Forms library (FORM-1 to FORM-13)</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QR Code panel -->
+    <div style="border:1.5px solid #e8b84b;border-radius:8px;background:linear-gradient(160deg,#fffbeb 0%,#fff 60%);padding:14px 14px;display:flex;flex-direction:column;align-items:center;text-align:center">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:2px;color:#b45309;text-transform:uppercase;font-weight:700">Scan to Subscribe</div>
+      <div style="font-family:'Instrument Serif',serif;font-style:italic;font-size:18px;color:#1a1a2e;margin-top:3px;line-height:1.2">Instant access via QR</div>
+
+      <div style="background:#fff;padding:10px;border-radius:8px;border:1px solid #e5e7eb;margin-top:10px;box-shadow:0 4px 12px rgba(26,26,46,.08)">
+        <img src="assets/qr-code.png" alt="TenderPR Subscription QR Code" style="width:160px;height:160px;display:block"/>
+      </div>
+
+      <div style="margin-top:10px;font-size:10px;color:#374151;line-height:1.5"><strong>Open camera</strong> · point at the QR · subscribe instantly</div>
+      <div style="margin-top:6px;font-family:'IBM Plex Mono',monospace;font-size:8px;color:#9ca3af;letter-spacing:.6px">tenderpr.in/subscribe</div>
+    </div>
+
+  </div>
+
+  <div class="page-footer" style="margin-top:8px">
+    <span>REF: TPR/MH/SOLAR-OA/2026/MREL-115MW</span>
+    <span>TenderPR™ Intelligence | www.tenderpr.in | info@tenderpr.in | WhatsApp 8452941646</span>
+    <span>Page 8 of 9</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ PAGE 9 — PROMO + DISCLAIMER ═════════════════════ -->
+<div class="page">
+  <div class="watermark"></div>
+  <div class="doc-header">
+    <div class="brand">
+      <img class="brand-logo-img" src="assets/tenderpr-logo-horizontal.png" alt="TenderPR™"/>
+      <div class="brand-text">
+        <div class="tagline">India's Premier Tender Intelligence Platform</div>
+        <div class="contact"><span class="ci"><span class="ic">@</span><a href="https://www.tenderpr.in">www.tenderpr.in</a></span><span class="sep">·</span><span class="ci"><span class="ic">✉</span><a href="mailto:info@tenderpr.in">info@tenderpr.in</a></span><span class="sep">·</span><span class="ci"><span class="ic" style="background:#25d366;color:#fff">W</span>WhatsApp 8452941646</span></div>
+      </div>
+    </div>
+    <div class="doc-meta">
+      <div class="report-title">Win More Tenders</div>
+      <div class="ref">REF: TPR/MH/SOLAR-OA/2026/MREL-115MW</div>
+      <div class="date">17 March 2026</div>
+      <div><span class="sample-pill">★ SAMPLE — SYNOPSIS PREVIEW</span></div>
+    </div>
+  </div>
+
+  <!-- BIG PROMO CARD (mirroring uploaded reference) -->
+  <div style="border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#0a0f24 0%,#1a1a2e 60%,#0e1530 100%);color:#fff;display:grid;grid-template-columns:1.55fr 1fr;border:1.5px solid #e8b84b;box-shadow:0 8px 22px rgba(14,21,48,.25);position:relative">
+    <div style="position:absolute;inset:0;background-image:radial-gradient(circle at 20% 20%,rgba(232,184,75,.08) 0%,transparent 40%),radial-gradient(circle at 80% 80%,rgba(232,184,75,.06) 0%,transparent 40%);pointer-events:none"></div>
+
+    <div style="padding:14px 18px;position:relative">
+      <div style="display:flex;align-items:center;gap:10px">
+        <img src="assets/tenderpr-logo-circle.png" alt="TenderPR™" style="width:54px;height:54px;border-radius:50%;display:block;flex-shrink:0;box-shadow:0 4px 14px rgba(232,184,75,.25)"/>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:2px;color:#e8b84b;text-transform:uppercase;font-weight:700;line-height:1.5">India's<br/>Premier Tender<br/>Intelligence Platform</div>
+      </div>
+
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:7.5px;letter-spacing:1.8px;color:#e8b84b;text-transform:uppercase;font-weight:700;margin-top:8px">Welcome to TenderPR™</div>
+      <div style="font-family:'Instrument Serif',serif;font-style:italic;font-size:20px;line-height:1.1;color:#fff;margin-top:2px">
+        Win More Tenders.<br/>
+        <span style="color:#e8b84b">Bid Smarter. Scale Faster.</span>
+      </div>
+
+      <div style="margin-top:7px;height:2px;width:46px;background:linear-gradient(90deg,#e8b84b,transparent)"></div>
+
+      <div style="margin-top:6px;font-size:9.5px;color:#cbd5e1;line-height:1.45;max-width:320px">
+        India's premier tender-intelligence platform — turning RFP complexity into a clear, board-ready bid plan.
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:7px">
+        <span style="background:rgba(232,184,75,.12);color:#e8b84b;padding:2px 8px;border-radius:20px;font-size:8.5px;font-weight:600;border:1px solid rgba(232,184,75,.3)">Tender Synopsis</span>
+        <span style="background:rgba(232,184,75,.12);color:#e8b84b;padding:2px 8px;border-radius:20px;font-size:8.5px;font-weight:600;border:1px solid rgba(232,184,75,.3)">Bid Strategy</span>
+        <span style="background:rgba(232,184,75,.12);color:#e8b84b;padding:2px 8px;border-radius:20px;font-size:8.5px;font-weight:600;border:1px solid rgba(232,184,75,.3)">Comparable Vault</span>
+        <span style="background:rgba(232,184,75,.12);color:#e8b84b;padding:2px 8px;border-radius:20px;font-size:8.5px;font-weight:600;border:1px solid rgba(232,184,75,.3)">Risk &amp; Compliance</span>
+      </div>
+
+      <div style="display:flex;gap:7px;margin-top:8px;flex-wrap:wrap;align-items:center">
+        <a href="https://wa.me/918452941646" class="wa-pill" style="font-size:9.5px;padding:4px 11px"><span class="wa-ic"><svg viewBox="0 0 24 24" fill="#25d366" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12.05 21.785h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.002-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884zM20.52 3.449C18.24 1.245 15.24.022 12.045.02 5.463.02.104 5.379.101 11.962c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.652a11.882 11.882 0 005.71 1.447h.005c6.582 0 11.941-5.359 11.944-11.945a11.821 11.821 0 00-3.474-8.401z"/></svg></span> WhatsApp 8452941646</a>
+        <span style="color:#cbd5e1;font-size:10.5px;font-family:'IBM Plex Mono',monospace">www.tenderpr.in · info@tenderpr.in</span>
+      </div>
+    </div>
+
+    <!-- Right side: trophy + bars (matches uploaded card) -->
+    <div style="position:relative;display:flex;align-items:center;justify-content:center;padding:10px">
+      <div style="position:absolute;width:75%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(232,184,75,.22) 0%,rgba(232,184,75,0) 70%)"></div>
+      <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:175px;position:relative;z-index:2">
+        <!-- World-map dots backdrop hint -->
+        <g opacity=".22" fill="#e8b84b">
+          <circle cx="40" cy="40" r="1.5"/><circle cx="50" cy="48" r="1.2"/><circle cx="60" cy="42" r="1"/>
+          <circle cx="68" cy="55" r="1.5"/><circle cx="78" cy="50" r="1"/><circle cx="86" cy="62" r="1.4"/>
+          <circle cx="100" cy="48" r="1"/><circle cx="118" cy="58" r="1.3"/><circle cx="130" cy="42" r="1"/>
+          <circle cx="148" cy="50" r="1.2"/><circle cx="160" cy="62" r="1"/><circle cx="178" cy="55" r="1.3"/>
+          <circle cx="195" cy="48" r="1"/>
+        </g>
+        <!-- Bars -->
+        <rect x="22" y="150" width="22" height="72" rx="3" fill="#e8b84b" opacity=".5"/>
+        <rect x="52" y="124" width="22" height="98" rx="3" fill="#e8b84b" opacity=".7"/>
+        <rect x="82" y="92" width="22" height="130" rx="3" fill="#e8b84b" opacity=".85"/>
+        <rect x="112" y="60" width="22" height="162" rx="3" fill="#e8b84b"/>
+        <!-- Arrow up-right -->
+        <path d="M14 168 L48 144 L78 116 L108 86 L150 50 L186 24" stroke="#e8b84b" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <polygon points="186,24 168,30 178,46" fill="#e8b84b"/>
+        <!-- Trophy -->
+        <g transform="translate(150,108)">
+          <path d="M0 0 h54 v22 a27 27 0 0 1 -54 0 z" fill="#e8b84b"/>
+          <rect x="20" y="22" width="14" height="18" fill="#c89a2c"/>
+          <rect x="8" y="40" width="38" height="8" rx="2" fill="#1a1a2e" stroke="#e8b84b" stroke-width="1.5"/>
+          <text x="27" y="18" text-anchor="middle" fill="#1a1a2e" font-family="serif" font-size="20" font-weight="700">T</text>
+          <path d="M-10 5 a12 12 0 0 0 9 16" stroke="#e8b84b" stroke-width="2.5" fill="none"/>
+          <path d="M64 5 a12 12 0 0 1 -9 16" stroke="#e8b84b" stroke-width="2.5" fill="none"/>
+        </g>
+        <!-- bottom wave -->
+        <path d="M0 200 Q60 180 120 200 T240 200" stroke="#e8b84b" stroke-width="1.5" fill="none" opacity=".7"/>
+        <path d="M0 210 Q60 192 120 210 T240 210" stroke="#e8b84b" stroke-width="1" fill="none" opacity=".4"/>
+      </svg>
+    </div>
+  </div>
+
+  <div style="margin-top:10px;border:1px solid #e5e7eb;border-left:3px solid #94a3b8;background:#f9fafb;border-radius:4px;padding:9px 12px;font-size:8.5px;line-height:1.5;color:#475569">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:8.5px;font-weight:700;color:#1a1a2e;letter-spacing:.5px;margin-bottom:4px;text-transform:uppercase">Disclaimer — Third-Party Marks &amp; Intellectual Property</div>
+    TenderPR™ does not claim any ownership, affiliation, endorsement, or rights over any third-party logos, brand names, trademarks, trade styles, designs, or identities displayed, referenced, or used on this platform/material. All such logos, names, trademarks, styles, and related intellectual property belong exclusively to their respective owners. Their use is strictly for identification, informational, reference, or illustrative purposes only. TenderPR™ respects the intellectual property rights of all organizations and entities. If any concern arises regarding the use of any third-party content, the respective owner may contact us for appropriate resolution.
+  </div>
+
+  <div style="margin-top:8px;font-family:'IBM Plex Mono',monospace;font-size:9px;color:#9ca3af;text-align:center;letter-spacing:.5px">
+    TenderPR™ is a registered trademark of TenderPR™ Intelligence · This is a sample/teaser preview · Full report subject to subscription
+  </div>
+
+  <div class="page-footer" style="margin-top:8px">
+    <span>REF: TPR/MH/SOLAR-OA/2026/MREL-115MW</span>
+    <span>TenderPR™ Intelligence | www.tenderpr.in | info@tenderpr.in | WhatsApp 8452941646</span>
+    <span>Page 9 of 9</span>
+  </div>
+</div>
+
+<!-- ─── Floating WhatsApp button (screen only, hidden on print) ─── -->
+<a href="https://wa.me/918452941646" style="position:fixed;bottom:24px;right:24px;background:#25d366;color:#fff;padding:12px 18px;border-radius:50px;text-decoration:none;font-weight:700;font-size:13px;box-shadow:0 6px 18px rgba(37,211,102,.45);display:inline-flex;align-items:center;gap:8px;z-index:1000" id="floatingWa" aria-label="WhatsApp TenderPR">
+  <svg width="18" height="18" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+    <path d="M16 3C9 3 3.5 8.5 3.5 15.4c0 2.5.7 4.8 1.9 6.8L3 29l7.1-2.3c1.9 1 4.1 1.6 6.4 1.6 6.9 0 12.5-5.5 12.5-12.4S22.9 3 16 3zm6.1 15.5c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7.1-.1.3-.4.5-.6.2-.2.2-.3.4-.5.1-.2.1-.4 0-.5-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1.1 1-1.1 2.5s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.3 4.6.7.3 1.3.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.3z" fill="#fff"/>
+  </svg>
+  WhatsApp 8452941646
+</a>
+
+<style>@media print{#floatingWa{display:none!important}}</style>
+
+<script>
+(async function(){
+  try { if (document.fonts && document.fonts.ready) { await document.fonts.ready; } } catch(e){}
+  await new Promise(r => window.addEventListener('load', r, { once: true }));
+  // setTimeout(() => { window.print(); }, 600);
+})();
+</script>
+</body>
+</html>
